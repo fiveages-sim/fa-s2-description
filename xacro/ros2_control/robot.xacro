@@ -15,6 +15,8 @@
 	<xacro:arg name="usb_baudrate" default="115200"/>
 	<xacro:arg name="left_ee_modbus_slave_id" default="1"/>
 	<xacro:arg name="right_ee_modbus_slave_id" default="1"/>
+	<xacro:arg name="left_ee_rw_rate" default=""/>
+	<xacro:arg name="right_ee_rw_rate" default=""/>
 	<xacro:arg name="left_ee_can_interface" default="can0"/>
 	<xacro:arg name="right_ee_can_interface" default="can1"/>
 	<xacro:arg name="left_read_tactile" default="false"/>
@@ -85,6 +87,8 @@
 			usb_baudrate="$(arg usb_baudrate)"
 			left_ee_modbus_slave_id="$(arg left_ee_modbus_slave_id)"
 			right_ee_modbus_slave_id="$(arg right_ee_modbus_slave_id)"
+			left_ee_rw_rate="$(arg left_ee_rw_rate)"
+			right_ee_rw_rate="$(arg right_ee_rw_rate)"
 			left_ee_can_interface="$(arg left_ee_can_interface)"
 			right_ee_can_interface="$(arg right_ee_can_interface)"
 			left_read_tactile="$(arg left_read_tactile)"
