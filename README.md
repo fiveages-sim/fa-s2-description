@@ -1,6 +1,6 @@
 # FiveAges S2 Description
 
-立柱固定底座人形 S2 的 URDF / ros2_control 描述包。模型在 **`xacro`**；立柱 / 躯干 / 头部在 [`fiveages_w2_common_description`](../fiveages_w2_common_description/README.md)；双臂与末端复用 [`m6_ccs_description`](../../manipulator/Tianji/m6_ccs_description/README.md)（`M6_CCS` 臂、`eefs.xacro`、共享 ros2_control 宏）。
+立柱固定底座人形 S2 的 URDF / ros2_control 描述包。模型在 **`xacro`**；立柱 / 躯干 / 头部在 [`fiveages_w2_common_description`](../fiveages_w2_common_description/README.md)；双臂与末端复用 [`m6_ccs_description`](../../arms/tianji/m6_ccs_description/README.md)（`M6_CCS` 臂、`eefs.xacro`、共享 ros2_control 宏）。
 
 ```bash
 cd ~/ros2_ws && colcon build --packages-up-to fiveages_s2_description --symlink-install
@@ -12,7 +12,7 @@ source install/setup.bash
 | 场景 | 入口 | 示例 |
 |------|------|------|
 | 全身 RViz | `humanoid.launch.py` | `… robot:=fiveages_s2 collider:=simple` |
-| 带末端 | 同上 + `type:=<key>` | `… type:=erg32`（键名见 [m6_ccs §2](../../manipulator/Tianji/m6_ccs_description/README.md#2-末端执行器)） |
+| 带末端 | 同上 + `type:=<key>` | `… type:=erg32`（键名见 [m6_ccs §4](../../arms/tianji/m6_ccs_description/README.md#4-末端执行器)） |
 | 左右不同末端 | `left_type` / `right_type` | `left_type:=rg75 right_type:=linkerhand_o7` |
 | 部件调试 | `component.launch.py` | `… robot:=fiveages_s2`（双臂）；立柱 / 躯干 / 头见 [w2_common](../fiveages_w2_common_description/README.md) |
 | 平台子款 | 各 launch + `variant:=<key>` | 默认 `v0` 固定立柱；见 [§2](#2-平台子款variant) |
@@ -61,7 +61,7 @@ platform:
 
 `type` / `left_type` / `right_type` 与 m6_ccs **完全相同**（解析：`m6_ccs_description/xacro/eef_type_resolver.xacro`）。
 
-真机驱动方式、支持矩阵、CAN 限制等详见 **[m6_ccs README §2](../../manipulator/Tianji/m6_ccs_description/README.md#2-末端执行器)**，此处不重复。
+真机驱动方式、支持矩阵、CAN 限制等详见 **[m6_ccs README §4](../../arms/tianji/m6_ccs_description/README.md#4-末端执行器)**，此处不重复。
 
 S2 特有：`hardware:=real` 时臂走 Marvin；外接 `usb` / `usb_can` 末端逻辑与 m6_ccs 共用 `external_ee_systems`。立柱驱动尚未接入（`stand_system` 为 mock）。
 
@@ -95,7 +95,7 @@ WBC 与 W2 一样配置了 **`homeJointReference`**：未排除的关节会被�
 | 真机 | 外接末端 *\_system | `modbus_ros2_control` / `can_ros2_control`（按 drive type） |
 | 仿真 | `fiveages_s2_system` | mock / gz / isaac（[`robot_common_launch` simulation_hardware](../../common/robot_common_launch/xacro/ros2_control/simulation_hardware.xacro)） |
 
-手臂侧宏均来自 [m6_ccs §5](../../manipulator/Tianji/m6_ccs_description/README.md#5-ros2_control-共享宏)：`dual_arm_ee_block`、`marvin_hardware_block`、`external_ee_systems` 等。本包 `xacro/ros2_control/robot.xacro` 仅为薄封装。
+手臂侧宏均来自 [m6_ccs_description](../../arms/tianji/m6_ccs_description/README.md)：`dual_arm_ee_block`、`marvin_hardware_block`、`external_ee_systems` 等。本包 `xacro/ros2_control/robot.xacro` 仅为薄封装。
 
 控制器配置：`config/ros2_control/common.yaml`（`ocs2_wbc_controller` 全身、`ocs2_arm_controller` 双臂、`body_joint_controller` / `head_joint_controller` 等）。**默认 `v0`** 时自动叠加 `config/ros2_control/v0.yaml`，详见 [§2](#2-平台子款variant)。末端控制器由 launch 时 `control_compose` 合成，无本包 per-type yaml。
 
