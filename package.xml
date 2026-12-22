@@ -26,8 +26,6 @@
   <exec_depend>ocs2_wbc_controller</exec_depend>
   <exec_depend>basic_joint_controller</exec_depend>
   <exec_depend>adaptive_gripper_controller</exec_depend>
-  <exec_depend>juxie_ros2_control</exec_depend>
-  <exec_depend>eyou_canfd_ros2_control</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>
